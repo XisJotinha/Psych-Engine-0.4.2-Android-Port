@@ -1,0 +1,16 @@
+name: Comparar
+on: workflow_dispatch
+jobs:
+  diff:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: strident }
+      - uses: actions/checkout@v4
+        with:
+          repository: SEU_USUARIO/SEU_FORK_DO_PORT
+          path: port
+      - run: |
+          diff -rq --exclude=.git --exclude=assets --exclude=mods strident port | tee diff.txt || true
+      - uses: actions/upload-artifact@v4
+        with: { name: diff, path: diff.txt }
